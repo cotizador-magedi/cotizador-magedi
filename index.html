@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotizador Magedi - Concreto Premezclado</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="main-header">
+            <img src="logo_magedi.png" alt="Logo Magedi" class="logo">
+            <div class="company-info">
+                <h1>CONSTRUCTORA MAGEDI S.A. DE C.V.</h1>
+                <p>Pavimentación y Construcción en General</p>
+                <p class="servicio-destacado">CONCRETO PREMEZCLADO</p>
+            </div>
+            <div class="meta">
+                <p><strong>Fecha:</strong> <input type="date" id="fecha-cot"></p>
+            </div>
+        </header>
+
+        <section class="card">
+            <div class="grid-3">
+                <div class="field"><label>Cliente:</label><input type="text" id="c-nom" placeholder="Nombre completo"></div>
+                <div class="field"><label>Razón Social:</label><input type="text" id="c-razon" placeholder="Empresa"></div>
+                <div class="field"><label>Obra:</label><input type="text" id="c-obra" placeholder="Ubicación/Proyecto"></div>
+            </div>
+        </section>
+
+        <section class="card no-print">
+            <h3>Gestión de Conceptos</h3>
+            <div class="tool-row">
+                <select id="sel-db">
+                    <option value="">-- Seleccionar de lista frecuente --</option>
+                </select>
+                <input type="number" id="cant-db" placeholder="m3" step="0.01">
+                <button onclick="agregarDeLista()" class="btn-add">Añadir de Lista</button>
+            </div>
+            <div class="divider"><span>O AGREGAR PRODUCTO NUEVO</span></div>
+            <div class="tool-row manual">
+                <input type="text" id="m-nom" placeholder="Nomenclatura">
+                <input type="text" id="m-desc" placeholder="Descripción">
+                <input type="number" id="m-cant" placeholder="m3" step="0.01">
+                <input type="number" id="m-pu" placeholder="Precio Unitario $" step="0.01">
+                <button onclick="agregarManual()" class="btn-manual">Añadir y Guardar</button>
+            </div>
+        </section>
+
+        <table id="tabla-cot">
+            <thead>
+                <tr>
+                    <th>Nomenclatura</th>
+                    <th>m3</th>
+                    <th>Descripción</th>
+                    <th>P. Unitario</th>
+                    <th>Total</th>
+                    <th class="no-print">Acción</th>
+                </tr>
+            </thead>
+            <tbody id="cuerpo-tabla"></tbody>
+        </table>
+
+        <div class="footer-grid">
+            <div class="bank-box">
+                <h4>DATOS BANCARIOS</h4>
+                <p><strong>Banco:</strong> BANBAJIO</p>
+                <p><strong>Beneficiario:</strong> CONSTRUCTORA MAGEDI S.A. DE C.V.</p>
+                <p><strong>Cuenta:</strong> 0189551790201</p>
+                <p><strong>CLABE:</strong> 030849900011091287</p>
+            </div>
+            <div class="totals-box">
+                <div class="t-line"><span>Subtotal:</span> <span id="st">$0.00</span></div>
+                <div class="t-line"><span>IVA (16%):</span> <span id="iv">$0.00</span></div>
+                <div class="t-line grand-total"><span>TOTAL:</span> <span id="tt">$0.00</span></div>
+            </div>
+        </div>
+
+        <section class="signature-section">
+            <div class="sig-line">
+                <input type="text" id="nombre-firma" placeholder="Escriba Nombre y Apellidos de quien autoriza">
+                <span>Atentamente / Firma Autorizada</span>
+            </div>
+        </section>
+
+        <footer class="planta-footer">
+            <p><strong>DIRECCIÓN DE PLANTA CONCRETERA:</strong></p>
+            <p>Parcela S/N. El Cedral, CP. 94270 Medellín, Ver.</p>
+        </footer>
+
+        <div class="actions no-print">
+            <button onclick="guardarCotizacion()" class="btn-save">Guardar Cotización</button>
+            <button onclick="window.print()" class="btn-print">Imprimir / PDF</button>
+            <button onclick="enviarWhatsApp()" class="btn-whatsapp">WhatsApp</button>
+        </div>
+
+        <section class="card no-print history-section">
+            <h3>Base de Datos de Cotizaciones</h3>
+            <div class="search-box">
+                <input type="text" id="buscar-cliente" placeholder="Buscar por cliente..." onkeyup="renderHistorial()">
+            </div>
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>Fecha</th><th>Cliente</th><th>Obra</th><th>Total</th><th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="cuerpo-historial"></tbody>
+            </table>
+            <button onclick="borrarTodo()" class="btn-danger">Limpiar Base de Datos</button>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
